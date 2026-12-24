@@ -19,6 +19,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -371,6 +372,16 @@ public class HealthRecord implements Serializable {
     }
 
     /**
+     * Whether this medication is taken as needed. A prescription can say
+     * "as_needed": false, so the value is checked, not only the key.
+     * @return true if the prescription details contain "as_needed": true
+     */
+    public boolean isAsNeeded() {
+      return prescriptionDetails != null && prescriptionDetails.has("as_needed")
+          && prescriptionDetails.get("as_needed").getAsBoolean();
+    }
+
+    /**
      * Java Serialization support for the prescriptionDetails field.
      * @param oos stream to write to
      * @throws IOException if the serialization fails
@@ -692,7 +703,7 @@ public class HealthRecord implements Serializable {
     }
 
     private String udiDate(long time) {
-      SimpleDateFormat format = new SimpleDateFormat("YYMMdd");
+      SimpleDateFormat format = new SimpleDateFormat("yyMMdd", Locale.ROOT);
       return format.format(new Date(time));
     }
 
