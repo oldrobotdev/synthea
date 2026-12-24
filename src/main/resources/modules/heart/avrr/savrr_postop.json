@@ -46,7 +46,7 @@
           "transition": "ICU_ECG",
           "condition": {
             "condition_type": "Attribute",
-            "attribute": "savrr_ico_los",
+            "attribute": "savrr_icu_los",
             "operator": "<=",
             "value": 1
           }
@@ -374,7 +374,7 @@
           },
           "instances": [
             {
-              "title": "Title of this image",
+              "title": "Image of chest",
               "sop_class": {
                 "system": "DICOM-SOP",
                 "code": "1.2.840.10008.5.1.4.1.1.1.1",
